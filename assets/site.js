@@ -248,6 +248,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.dataset.line); }); });
   pick('nuevo');
+  // Referidos (opcional): al marcar la casilla aparece la lista de tipos.
+  var ref = form.elements.referred, refBox = form.querySelector('.ref-field');
+  function showRef() {
+    refBox.hidden = !ref.checked;
+    if (!ref.checked) form.elements.referral_type.value = '';
+  }
+  ref.addEventListener('change', showRef);
+  form.addEventListener('reset', function () { setTimeout(showRef, 0); });
   // Las opciones de la portada abren el formulario con la necesidad ya elegida.
   document.querySelectorAll('[data-pick]').forEach(function (a) {
     a.addEventListener('click', function () { pick(a.dataset.pick); });

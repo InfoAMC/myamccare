@@ -498,3 +498,43 @@ a.fab-btn{text-decoration:none}
 /* Comentarios de la clienta: no dejar palabras sueltas al final ni cortar títulos a medias */
 p,li,dd,small,figcaption,summary{text-wrap:pretty}
 h1,h2,h3,.lema{text-wrap:balance}
+
+/* Correcciones del cliente (2026-12-04) */
+/* Collage dorado al inicio y casitas centradas en el cuadro de Medicare */
+.hero{padding-top:36px}
+.hero-tira{display:block;margin:0 auto 40px;max-width:1180px}
+.hero-tira img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 18px 36px -22px rgba(90,64,18,.55)}
+.hero-top{position:relative}
+.hero-casita{top:50%;transform:translateY(-50%);opacity:.5}
+@media (max-width:760px){
+  .hero{padding-top:20px}
+  .hero-tira{margin-bottom:28px}
+  .hero-tira img{border-radius:12px}
+  .hero-casita{top:50%;opacity:.3}
+}
+/* Cortes de línea: teléfonos de Medicare sin cortar */
+.nw{white-space:nowrap}
+/* Fotos de los fundadores: borde dorado completo con esquinas redondeadas */
+.founder .ph:has(img){padding:4px;background:var(--gold-grad)}
+.founder .ph:has(img) img{border-radius:18px}
+.founder .ph:has(img)::after{display:none}
+/* Fechas de inscripción: número en un círculo y fecha en una sola línea */
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tl-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold-dk);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
+.timeline .when.fecha{white-space:nowrap}
+.timeline li.is-open .tl-n{background:var(--navy)}
+/* Respuesta de inscripción en viñetas */
+.faq-list .faq-a{padding:0 22px 20px;color:var(--muted)}
+.faq-list .faq-a ul{margin:0 0 0 20px}
+.faq-list .faq-a li{margin-bottom:8px;text-wrap:pretty}
+.faq-list .faq-a li b{color:var(--navy)}
+/* Reclutamiento: ícono en la tarjeta de agentes */
+.join-card{justify-content:flex-start}
+.join-card .btn{margin-left:auto}
+.join-ic{flex:none;width:64px;height:64px;border-radius:18px;background:var(--navy);display:grid;place-items:center}
+.join-ic svg{width:34px;height:34px;fill:none;stroke:var(--gold-lt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+  .faq-list .faq-a{padding:0 18px 18px}
+  .join-card .btn{margin-left:0}
+}
+.tl-head .open-badge{margin-left:0}
